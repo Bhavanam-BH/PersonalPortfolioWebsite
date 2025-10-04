@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ✅ Basic Page Setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venkata Bhavana Muli</title>
+
+  <!-- ✅ External Styles and Libraries -->
+  <!-- Font Awesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- AOS (Animate On Scroll) for scroll animations -->
+  <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet">
+  <!-- Google Fonts for styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌐 GLOBAL STYLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* 🌌 BODY BACKGROUND */
+    body {
+      background: #0f0f0f url('c:/Users/LEKKAL/downloads/background1.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ✨ Subtle texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/cubes.png');
+      opacity: 0.05;
+      z-index: -2;
+    }
+
+    /* 🌈 Glowing gradient background animation */
+    body::after {
+      content: "";
+      position: fixed;
+      width: 300%;
+      height: 300%;
+      background:
+        radial-gradient(circle, rgba(0, 255, 255, 0.05) 0%, transparent 60%),
+        radial-gradient(circle, rgba(255, 0, 255, 0.05) 20%, transparent 80%);
+      animation: moveGlow 20s linear infinite;
+      z-index: -1;
+    }
+
+    /* 💫 Background movement animation */
+    @keyframes moveGlow {
+      0% {
+        transform: translate(0%, 0%);
+      }
+
+      50% {
+        transform: translate(-25%, -25%);
+      }
+
+      100% {
+        transform: translate(0%, 0%);
+      }
+    }
+
+    /* 👩‍💻 Text animation for the "Frontend Developer" title */
+    @keyframes change {
+      0%,
+      50% {
+        content: "Frontend Developer";
+      }
+
+      51%,
+      100% {
+        content: "Tech Enthusiast";
+      }
+    }
+
+    /* ✨ Glowing pulse animation for hover effects */
+    @keyframes glowPulse {
+      0% {
+        box-shadow: 0 0 5px #00ffe1, 0 0 10px #00ffe1;
+        transform: scale(1);
+      }
+
+      100% {
+        box-shadow: 0 0 20px #00ffe1, 0 0 40px #00ffe1;
+        transform: scale(1.03);
+      }
+    }
+
+    /* 🧭 NAVBAR STYLING */
+    nav {
+      background-color: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* 💎 Logo Text */
+    .logo span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      color: #00ffe1;
+    }
+
+    /* 🔗 Navbar Links Container */
+    .links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    /* ✴️ Navbar Links Styling */
+    .links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      padding: 5px 10px;
+      transition: 0.3s ease;
+    }
+
+    /* Highlight current section link */
+    .links a.active,
+    .links a:hover {
+      color: #00ffe1;
+    }
+
+    /* 📩 Contact Button Styling */
+    .contact-btn {
+      padding: 6px 18px;
+      border-radius: 30px;
+      border: 1px solid #00ffe1;
+      background-color: transparent;
+      transition: all 0.3s;
+    }
+
+    .contact-btn a {
+      color: #00ffe1;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .contact-btn:hover {
+      background: #00ffe1;
+    }
+
+    .contact-btn:hover a {
+      color: #000;
+    }
+
+    /* 🏠 HERO SECTION */
+    .main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      padding: 100px 10%;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Dim overlay for readability */
+    .main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.3);
+      z-index: -1;
+    }
+
+    /* 🌟 Main content container */
+    .content {
+      max-width: 500px;
+    }
+
+    /* 🌈 Hero Title */
+    .content h1 {
+      font-size: 3rem;
+      color: #00ffe1;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ⌨️ Typewriter animated role text */
+    .typewriter {
+      font-size: 1.4rem;
+      margin: 10px 0;
+      color: #ccc;
+      transition: all 0.3s ease;
+      display: inline-block;
+      position: relative;
+    }
+
+    .typewriter:hover {
+      background: #00ffe1;
+      color: #000;
+      padding: 6px 10px;
+      border-radius: 6px;
+      animation: glowPulse 1.2s infinite alternate;
+      box-shadow: 0 0 12px #00ffe1, 0 0 20px #00ffe1;
+    }
+
+    .typewriter span::before {
+      content: "Frontend Developer";
+      animation: change 6s infinite;
+      color: inherit;
+    }
+
+    /* 🌐 Social Links */
+    .social-links {
+      margin: 20px 0;
+    }
+
+    .social-links a {
+      color: #00ffe1;
+      font-size: 1.6rem;
+      margin-right: 15px;
+      transition: transform 0.3s;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.3);
+      color: #fff;
+    }
+
+    /* 🧠 Reusable Button Styling */
+    button {
+      background: transparent;
+      border: 2px solid #00ffe1;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #00ffe1;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #00ffe1;
+      color: #000;
+    }
+
+    /* 🖼️ Profile Image Styling */
+    .image img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 30px #00ffe1, 0 0 60px #00ffe1;
+      animation: pulseGlow 2s infinite alternate;
+      transition: all 0.4s ease-in-out;
+    }
+
+    /* 🌟 Image Glow Animation */
+    @keyframes pulseGlow {
+      from {
+        box-shadow: 0 0 10px #00ffe1, 0 0 20px #00ffe1;
+        transform: scale(1);
+      }
+
+      to {
+        box-shadow: 0 0 15px #00ffe1, 0 0 25px #00ffe1;
+        transform: scale(1.03);
+      }
+    }
+
+    /* 🧩 Section Styling */
+    section.section {
+      padding: 60px 10%;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      color: #00ffe1;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    /* Highlight animation for section headings */
+    .section h2.highlight {
+      background-color: #00ffe1;
+      color: #000;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      animation: glowPulse 1s ease-in-out;
+    }
+
+    /* 📦 Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    /* 🧾 Card Styling */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 12px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0, 255, 255, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* 📨 Contact Form Styling */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 500px;
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #ccc;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    /* 📱 Responsive Layout */
+    @media (max-width: 768px) {
+      .main {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .links {
+        flex-direction: column;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔝 NAVIGATION BAR -->
+  <nav data-aos="fade-down">
+    <div class="logo"><span>Venkata Bhavana</span></div>
+    <div class="links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#certificates" class="nav-link">Certificates</a>
+      <div class="contact-btn"><a href="#contact">Contact</a></div>
+    </div>
+  </nav>
+
+  <!-- 🏠 HERO SECTION -->
+  <section class="main">
+    <div class="content" data-aos="fade-right">
+      <h1>Hey, I'm Bhavana</h1>
+      <div class="typewriter">I'm a <span></span></div>
+      <p>Aspiring Frontend Developer | Final-year ECE student passionate about crafting responsive web experiences</p>
+
+      <!-- 🌐 Social Media Links -->
+      <div class="social-links">
+        <a href="https://github.com/Bhavanam-BH"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/venkata-bhavana-muli-0b807a377utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+      </div>
+
+      <!-- 📄 Download Resume Button -->
+      <a href="bhavana.pdf" download target="bhavana.pdf">
+        <button style="margin-top: 15px;">Download CV</button>
+      </a>
+    </div>
+
+    <!-- 🖼️ Profile Image -->
+    <div class="image" data-aos="fade-left">
+      <img src="C:/Users/LEKKAL/Downloads/bhavana.png" alt="Profile Picture">
+    </div>
+  </section>
+
+  <!-- ℹ️ ABOUT SECTION -->
+  <section id="about" class="section" data-aos="fade-up">
+    <h2>About</h2>
+    <p>Hello! I'm Bhavana, a final-year Electronics and Communication Engineering (ECE) student with a growing passion for web development...</p>
+  </section>
+
+  <!-- 🎓 EDUCATION SECTION -->
+  <section id="education" class="section" data-aos="fade-up">
+    <h2>Education</h2>
+    <div class="grid">
+      <div class="card">
+        <p><strong>Schooling</strong></p>
+        <p>Sri Vani English High School, SSC –2020</p>
+        <p><strong>Grade:</strong> 8.7 GPA</p>
+      </div>
+      <div class="card">
+        <p><strong>Intermediate</strong></p>
+        <p>KrishnaChaitanya Junior College, MPC – 2019</p>
+        <p><strong>Percentage:</strong> 94.2%</p>
+      </div>
+      <div class="card">
+        <p><strong>B.Tech (Engineering)</strong></p>
+        <p>VR Bapatla Engineering College, ECE – 2025 (Pursuing)</p>
+        <p><strong>CGPA:</strong> 9.68 (upto present)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧰 SKILLS SECTION -->
+  <section id="skills" class="section" data-aos="fade-up">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card"><i class="fa-brands fa-html5" style="color:#00ffe1;font-size:2rem;"></i><p>HTML</p></div>
+      <div class="card"><i class="fa-brands fa-css3-alt" style="color:#00ffe1;font-size:2rem;"></i><p>CSS</p></div>
+      <div class="card"><i class="fa-brands fa-js" style="color:#00ffe1;font-size:2rem;"></i><p>JavaScript</p></div>
+      <div class="card"><i class="fa-brands fa-python" style="color:#00ffe1;font-size:2rem;"></i><p>Python</p></div>
+    </div>
+  </section>
+
+  <!-- 🧩 PROJECTS SECTION -->
+  <section id="projects" class="section" data-aos="fade-up">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">Distance Measuring Ultrasonic Sensor</div>
+      <div class="card">Smart Car Parking</div>
+      <div class="card">Personal Portfolio Website</div>
+    </div>
+  </section>
+
+  <!-- 🏆 CERTIFICATES SECTION -->
+  <section id="certificates" class="section" data-aos="fade-up">
+    <h2>Certificates</h2>
+    <div class="grid">
+      <div class="card">
+        <p><strong>VLSI Frontend</strong></p>
+        <a href="https://drive.google.com/file/d/15XsoqOaERUOHpmsdOXyXIUHcQb3wXx6a/view?usp=sharing" target="_blank">View Certificate</a>
+      </div>
+      <div class="card">
+        <p><strong>VLSI Backend (PD)</strong></p>
+        <a href="https://drive.google.com/file/d/1JgKzHkqdbtxVllTVuZl9O82H1geyP-Tz/view?usp=sharing" target="_blank">View Certificate</a>
+      </div>
+      <div class="card">
+        <p><strong>E-HUNT Coordinator</strong></p>
+        <a href="https://drive.google.com/file/d/1kzUO9KSfF01ehMvq0q7Wm1d0DJe_KH1l/view?usp=sharing" target="_blank">View Certificate</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📬 CONTACT SECTION -->
+  <section id="contact" class="section" data-aos="fade-up">
+    <h2>Contact</h2>
+    <form action="https://api.web3forms.com/submit" method="POST" class="contact-container">
+      <!-- Web3Forms Access Key -->
+      <input type="hidden" name="access_key" value="9d220470-ac8c-4655-98d7-bf78cd3e3b54">
+
+      <!-- Input Fields -->
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+      <!-- Submit Button -->
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+ 
